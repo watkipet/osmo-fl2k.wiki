@@ -28,3 +28,10 @@ There are glitches in the output. This is roughly a 1kHz cosine wave, but almost
 You can test using the following (JSON) flow (TODO: upload flow somehow):
 
     PothosUtil --run-topology fl2k_test.json
+
+It should output a 1kHz cosine wave out the red channel.
+
+# Output Impedance
+Most scopes, ham radio antennas, the RTL-SDR, etc. use a 50 ohm input impedance. The FL2K chip is meant to drive a VGA cable which has a characteristic impedance of 75 ohms. [It appears](https://gitlab.hamburg.ccc.de/MarBle/fl2k-liberation) that the FL2K uses a IDACS for each channel and the dongle PCBs use a 75 ohm resistor to ground to achieve the 75 ohm output impedance.
+
+You can also use an [adapter board](https://hackaday.io/project/21145-am-band-voice-frequency-marker/log/145589-fl2k-breakout) with a resistor divider to get the proper output impedance.
