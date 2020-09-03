@@ -16,3 +16,15 @@ This is how I made this repository (for better or for worse) using [these instru
     rm -rf osmo-fl2k.git/
     # Setup my local repo so that pushing pushes to GitHub, but pulling still pulls from osmocom
     git remote set-url --push origin https://github.com/watkipet/osmo-fl2k.git`
+
+# Bugs
+## Sample rate is wrong.
+I don't quite have the sample rate handling correct. The FL2K will only support certain sample rates. I try to pick the closest based on what's requested, but it's way off.
+
+## Glitches in the output
+There are glitches in the output. This is roughly a 1kHz cosine wave, but almost every wave peak has a glitch. (TODO: add a scope image when I can figure out how).
+
+# Testing
+You can test using the following (JSON) flow (TODO: upload flow somehow):
+
+    PothosUtil --run-topology fl2k_test.json
